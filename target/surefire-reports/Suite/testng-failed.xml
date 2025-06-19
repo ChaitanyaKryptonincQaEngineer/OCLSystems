@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Suite]" guice-stage="DEVELOPMENT" verbose="0">
+  <listeners>
+    <listener class-name="com.ocl.qa.base.OclListeners"/>
+  </listeners>
+  <test thread-count="5" name="TaxSetupTests(failed)" verbose="0">
+    <classes>
+      <class name="com.ocl.qa.testcases.TaxsetupTest">
+        <methods>
+          <include name="tearDown"/>
+          <include name="setUp"/>
+          <include name="verifyuserabletoEditTaxname"/>
+        </methods>
+      </class> <!-- com.ocl.qa.testcases.TaxsetupTest -->
+    </classes>
+  </test> <!-- TaxSetupTests(failed) -->
+</suite> <!-- Failed suite [Suite] -->

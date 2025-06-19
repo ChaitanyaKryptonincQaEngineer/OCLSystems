@@ -1,0 +1,12 @@
+com\ocl\qa\testcases\LoginPageTest.class
+com\ocl\qa\testcases\PackagingTest.class
+com\ocl\qa\testcases\SuppliersTest.class
+com\ocl\qa\testcases\ServiceItemTest.class
+com\ocl\qa\testcases\ComCategoryTest.class
+com\ocl\qa\testcases\UserManagementTest.class
+com\ocl\qa\testcases\ClientTest.class
+com\ocl\qa\testcases\CurrencyManagementTest.class
+com\ocl\qa\testcases\DashboardTest.class
+com\ocl\qa\testcases\CommodityTest.class
+com\ocl\qa\testcases\ServicesTest.class
+com\ocl\qa\testcases\TaxsetupTest.class
