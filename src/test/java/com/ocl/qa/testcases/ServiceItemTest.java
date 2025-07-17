@@ -30,7 +30,7 @@ public class ServiceItemTest extends OCLBase {
 		}
 	}
 
-	@Test(priority = 1, enabled = false)
+	@Test(priority = 1, enabled = true)
 	public void verifyYouAreInsideServiceItemPage() {
 		System.out.println("You are inside the Service Item page");
 		String serviceItemPageTitle = serviceItemPage.userIsOnServiceItemPage();
@@ -49,24 +49,23 @@ public class ServiceItemTest extends OCLBase {
 		}
 	}
 
-	@Test(priority = 3, enabled = false)
+	@Test(priority = 3, enabled = true)
 	public void verifyUserAbletoApplyActiveFilters() throws InterruptedException {
 		System.out.println("Applying Active Filters");
 		serviceItemPage.applyingFilters("Active");
 	}
 
-	@Test(priority = 4, enabled = false)
+	@Test(priority = 4, enabled = true)
 	public void verifyUserAbletoApplyInactiveFilters() throws InterruptedException {
 		serviceItemPage.applyingFilters("Inactive");
 	}
 
-	@Test(priority = 5, enabled = false)
+	@Test(priority = 5, enabled = true)
 	public void verifyUserAbletoApplyAllFilters() throws InterruptedException {
 		serviceItemPage.applyingFilters("All");
 	}
 
-	
-	@AfterMethod(enabled = false)
+	@AfterMethod(enabled = true)
 	public void tearDown() {
 
 		driver.quit();

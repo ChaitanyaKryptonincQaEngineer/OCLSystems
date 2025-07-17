@@ -29,7 +29,7 @@ public class ClientTest extends OCLBase {
 		} // Wait for the page to load completely
 	}
 
-	@Test(priority = 1, enabled = false)
+	@Test(priority = 1, enabled = true)
 	public void verifyYouareinsideClientPage() {
 		String str = clientPage.gettingClientLabelText();
 		Assert.assertEquals(str, "Clients");

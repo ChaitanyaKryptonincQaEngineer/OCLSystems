@@ -6,9 +6,26 @@
   </listeners>
   <test thread-count="5" name="TaxSetupTests(failed)">
     <classes>
+      <class name="com.ocl.qa.testcases.ServicesTest">
+        <methods>
+          <include name="treeDown"/>
+          <include name="verifyuserabletoaddnewService"/>
+          <include name="verifyUserabletoMapserviceItem"/>
+          <include name="setUp"/>
+        </methods>
+      </class> <!-- com.ocl.qa.testcases.ServicesTest -->
+      <class name="com.ocl.qa.testcases.TaxsetupTest">
+        <methods>
+          <include name="tearDown"/>
+          <include name="verifyuserabletoAddNewTax"/>
+          <include name="setUp"/>
+          <include name="verifyuserabletoEditTaxRate"/>
+          <include name="verifyuserabletoAddNewTaxRate"/>
+        </methods>
+      </class> <!-- com.ocl.qa.testcases.TaxsetupTest -->
       <class name="com.ocl.qa.testcases.SuppliersTest">
         <methods>
-          <include name="verifyuserabletoapplyinactiveFilters"/>
+          <include name="verifyuserabletoapplyallFilters"/>
           <include name="treeDown"/>
           <include name="setUp"/>
         </methods>

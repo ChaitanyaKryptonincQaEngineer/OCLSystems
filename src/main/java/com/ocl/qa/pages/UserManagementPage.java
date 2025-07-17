@@ -36,9 +36,6 @@ public class UserManagementPage extends OCLBase {
 	@FindBy(css = "[name=\"usertype\"]")
 	WebElement serviceDropdown;
 
-	
-
-
 	@FindBy(xpath = "//button/span")
 	WebElement roleSaveButton;
 
@@ -79,9 +76,8 @@ public class UserManagementPage extends OCLBase {
 		clickAddRoleButton();
 		System.out.println("You are inside the excel file");
 		System.out.println("Role name is " + excelUtil.getCellData("roles", "Rolename", 1));
-		roleNameInput.sendKeys(excelUtil.getCellData("roles", "Rolename", 1));
-		
-		
+		roleNameInput.sendKeys(excelUtil.getCellData("roles", "Rolename", 2));
+
 		Select serviceSelect = new Select(serviceDropdown);
 		serviceSelect.selectByVisibleText(excelUtil.getCellData("roles", "RoleType", 2));
 
@@ -94,8 +90,7 @@ public class UserManagementPage extends OCLBase {
 		} // Replace with explicit wait if needed
 
 		excelUtil.performActionsBasedOnExcel("roles", driver);
-		
-		
+		roleSaveButton.click();
 
 	}
 

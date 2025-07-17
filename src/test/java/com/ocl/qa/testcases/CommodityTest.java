@@ -30,7 +30,7 @@ public class CommodityTest extends OCLBase {
 		}
 	}
 
-	@Test(priority = 1, enabled = false)
+	@Test(priority = 1, enabled = true)
 	public void verifyYouAreInsideCommodityPage() {
 		System.out.println("You are inside the Commodity page");
 		String commodityPageTitle = commodityPage.getCommodityLabelText();
@@ -47,18 +47,18 @@ public class CommodityTest extends OCLBase {
 		}
 	}
 
-	@Test(priority = 3, enabled = false)
+	@Test(priority = 3, enabled = true)
 	public void verifyUserAbletoApplyActiveFilters() throws InterruptedException {
 		System.out.println("Applying Active Filters");
 		commodityPage.applyingFilters("Active");
 	}
 
-	@Test(priority = 4, enabled = false)
+	@Test(priority = 4, enabled = true)
 	public void verifyUserAbletoApplyInactiveFilters() throws InterruptedException {
 		commodityPage.applyingFilters("Inactive");
 	}
 
-	@Test(priority = 5, enabled = false)
+	@Test(priority = 5, enabled = true)
 	public void verifyUserAbletoApplyAllFilters() throws InterruptedException {
 		commodityPage.applyingFilters("All");
 	}

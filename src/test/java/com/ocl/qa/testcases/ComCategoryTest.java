@@ -20,7 +20,6 @@ public class ComCategoryTest extends OCLBase {
 		dashboardPage = loginPage.submittingLoginDetails();
 		servicesPage = dashboardPage.clickingServices();
 		comCategoryPage = servicesPage.clickingOnCommodityCategoryTab();
-		
 
 		try {
 			Thread.sleep(2000);
