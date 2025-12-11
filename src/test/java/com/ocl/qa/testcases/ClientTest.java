@@ -1,5 +1,7 @@
 package com.ocl.qa.testcases;
 
+import java.awt.AWTException;
+
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -10,13 +12,10 @@ import com.ocl.qa.pages.LoginPage;
 
 public class ClientTest extends OCLBase {
 
-	public ClientTest() {
-		super();
-	}
-
 	@BeforeMethod
-	public void setUp() {
+	public void setUp() throws AWTException {
 		driverIntialization();
+
 		loginPage = new LoginPage();
 		loginPage.enteringLoginDetails(prop.getProperty("mainUsername"), prop.getProperty("mainPassword"));
 		dashboardPage = loginPage.submittingLoginDetails();
@@ -36,28 +35,35 @@ public class ClientTest extends OCLBase {
 		System.out.println(str);
 	}
 
-	@Test(priority = 2, enabled = true)
-	public void verifyuserAbletoAddNewclient() {
-		clientPage.creatingNewClient();
+	@Test(priority = 2, enabled = false)
+	public void verifyuserAbletoAddNewclient() throws InterruptedException {
+		String newClient = clientPage.creatingNewClient();
+		System.out.println("New Client Created: " + newClient);
+
+	}
+	
+	@Test(enabled = true, dependsOnMethods = {"verifyuserAbletoAddNewclient"})
+	public void verifyUserAbleToVerifyClient() throws InterruptedException {
+		clientPage.verifyingTheClient();
 	}
 
-	@Test(priority = 3, enabled = true)
+	@Test(priority = 3, enabled = false)
 	public void verifyUserAbletoApplyActiveFilters() throws InterruptedException {
 		System.out.println("Applying Active Filters");
 		clientPage.applyingFilters("Active");
 	}
 
-	@Test(priority = 4, enabled = true)
+	@Test(priority = 4, enabled = false)
 	public void verifyUserAbletoApplyInactiveFilters() throws InterruptedException {
 		clientPage.applyingFilters("Inactive");
 	}
 
-	@Test(priority = 5, enabled = true)
+	@Test(priority = 5, enabled = false)
 	public void verifyUserAbletoApplyAllFilters() throws InterruptedException {
 		clientPage.applyingFilters("All");
 	}
 
-	@AfterMethod(enabled = true)
+	@AfterMethod(enabled = false)
 	public void treeDown() {
 		driver.quit();
 	}

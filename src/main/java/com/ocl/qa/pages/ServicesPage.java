@@ -180,7 +180,7 @@ public class ServicesPage extends OCLBase {
 
 		// Add a wait to ensure the options are loaded
 		try {
-			Thread.sleep(1000);
+			Thread.sleep(2000);
 		} catch (InterruptedException e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -234,6 +234,9 @@ public class ServicesPage extends OCLBase {
 		commoditySelect.selectByVisibleText(excelUtil.getCellData("ServicesData", "Commodity", 2));
 
 		OCLUtil.clickingOnElementUsingActions(serviceSubmitButton);
+		
+		
+		
 	}
 
 	public void clickingOnServiceManagementTab() {

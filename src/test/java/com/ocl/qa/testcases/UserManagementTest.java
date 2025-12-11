@@ -1,6 +1,7 @@
 package com.ocl.qa.testcases;
 
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
@@ -25,7 +26,7 @@ public class UserManagementTest extends OCLBase {
 		}
 	}
 
-	@Test(priority = 1, enabled = false)
+	@Test(priority = 1, enabled = true)
 	public void verifyYouAreInsideUserManagementPage() {
 		System.out.println("You are inside the User Management page");
 		String userManagementPageTitle = userManagementPage.getUserManagementPageTitle();
@@ -39,4 +40,13 @@ public class UserManagementTest extends OCLBase {
 		userManagementPage.creatingNewRole();
 	}
 
+	@AfterMethod(enabled = true)
+	public void tearDown() {
+		try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			e.printStackTrace();
+		}
+		driver.quit();
+	}
 }

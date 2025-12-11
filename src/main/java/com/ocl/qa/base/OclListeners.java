@@ -13,55 +13,49 @@ public class OclListeners extends OCLBase implements ITestListener {
 
 	ExtentTest test;
 	private ExtentReports extent = OCLExtentReports.reportGenerator();
-	// Using ThreadLocal to manage ExtentTest for parallel tests
 	private ThreadLocal<ExtentTest> extentTest = new ThreadLocal<>();
 
 	@Override
 	public void onTestStart(ITestResult result) {
 		deletePreviousFailureScreenshots(result.getMethod().getMethodName());
 		test = extent.createTest(result.getMethod().getMethodName());
-		extentTest.set(test); // Set the ExtentTest instance in ThreadLocal
+		extentTest.set(test);
 	}
 
 	@Override
 	public void onTestSuccess(ITestResult result) {
 		logTestResult(result, Status.PASS, "Test Passed");
 
-		try {
-			driver = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
-		} catch (Exception e) {
-			e.printStackTrace();
+		String filePath = captureScreenshot(result);
+		if (filePath != null && !filePath.isEmpty()) {
+			try {
+				test.addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
+			} catch (Exception e) {
+				System.err.println("Failed to attach screenshot to report.");
+				e.printStackTrace();
+			}
 		}
-		String filePath = null;
-		filePath = takingPageScreenShot(result.getMethod().getMethodName(), driver);
-		test.addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
-
 	}
 
 	@Override
 	public void onTestFailure(ITestResult result) {
 		System.out.println("Test failed: " + result.getName());
 		test.fail(result.getThrowable());
-		WebDriver driver = OCLBase.driver;
-		try {
-			driver = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-		String filePath = null;
-		filePath = takingPageScreenShot(result.getMethod().getMethodName(), driver);
-		test.addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
 
+		String filePath = captureScreenshot(result);
+		if (filePath != null && !filePath.isEmpty()) {
+			try {
+				test.addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
+			} catch (Exception e) {
+				System.err.println("Failed to attach screenshot to report.");
+				e.printStackTrace();
+			}
+		}
 	}
 
 	@Override
 	public void onTestSkipped(ITestResult result) {
 		System.out.println("Test skipped: " + result.getName());
-	}
-
-	@Override
-	public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
-		// Optional for success percentage tracking
 	}
 
 	@Override
@@ -77,23 +71,28 @@ public class OclListeners extends OCLBase implements ITestListener {
 
 	private void logTestResult(ITestResult result, Status status, String message) {
 		System.out.println(message + ": " + result.getName());
-		ExtentTest test = extentTest.get(); // Retrieve the ExtentTest instance from ThreadLocal
+		ExtentTest test = extentTest.get();
 		if (test != null) {
 			test.log(status, message);
-			// Attempt to retrieve driver and capture screenshot
-			captureScreenshot(result);
 		}
-
 	}
 
 	private String captureScreenshot(ITestResult result) {
+		WebDriver driver = getDriverFromResult(result);
+		if (driver == null) {
+			System.err.println("Error: WebDriver is null. Screenshot cannot be captured.");
+			return null;
+		}
+		return takingPageScreenShot(result.getMethod().getMethodName(), driver);
+	}
+
+	private WebDriver getDriverFromResult(ITestResult result) {
 		try {
-			// Use CommonUtilities.driver instead of reflection
-			WebDriver driver = OCLBase.driver;
-			return takingPageScreenShot(result.getMethod().getMethodName(), driver);
+			Object testInstance = result.getInstance();
+			Class<?> testClass = result.getTestClass().getRealClass();
+			return (WebDriver) testClass.getDeclaredField("driver").get(testInstance);
 		} catch (Exception e) {
-			System.err.println("Error capturing screenshot for test: " + result.getName());
-			e.printStackTrace();
+			System.err.println("Unable to retrieve WebDriver from test class: " + result.getName());
 			return null;
 		}
 	}

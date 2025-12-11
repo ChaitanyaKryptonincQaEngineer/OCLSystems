@@ -49,9 +49,14 @@ public class DashboardPage extends OCLBase {
 	}
 
 	// Method to click "Clients"
-	public ClientsPage clickingClients() {
+	public ClientsPage clickingClients() throws AWTException {
 		clients.click();
 		return new ClientsPage();
+	}
+
+	public RatecardPage clickingOnRateCards() {
+		rateCards.click();
+		return new RatecardPage();
 	}
 
 	// Method to click "Settings"

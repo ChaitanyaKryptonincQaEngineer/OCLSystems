@@ -19,7 +19,7 @@ public class DashboardTest extends OCLBase {
 
 		driverIntialization();
 		loginPage = new LoginPage();
-		loginPage.enteringLoginDetails(prop.getProperty("username"), prop.getProperty("password"));
+		loginPage.enteringLoginDetails(prop.getProperty("mainUsername"), prop.getProperty("password"));
 		dashboardPage = loginPage.submittingLoginDetails();
 
 	}

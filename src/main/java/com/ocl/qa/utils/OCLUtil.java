@@ -176,4 +176,9 @@ public class OCLUtil extends OCLBase {
 		
 		return faker.name().nameWithMiddle();
 	}
+
+	public Robot getRobotInstance() {
+		// TODO Auto-generated method stub
+		return null;
+	}
 }

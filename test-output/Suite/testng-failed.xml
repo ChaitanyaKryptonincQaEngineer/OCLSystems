@@ -6,10 +6,35 @@
   </listeners>
   <test thread-count="5" name="TaxSetupTests(failed)">
     <classes>
+      <class name="com.ocl.qa.testcases.ServicesTest">
+        <methods>
+          <include name="treeDown"/>
+          <include name="verifyUserabletoCreateGroup"/>
+          <include name="verifyYouareinsideServicesPage"/>
+          <include name="verifyUserabletoMapserviceItem"/>
+          <include name="verifyuserabletoaddnewService"/>
+          <include name="setUp"/>
+          <include name="verifyUserabletoSelectBusinessSegment"/>
+        </methods>
+      </class> <!-- com.ocl.qa.testcases.ServicesTest -->
+      <class name="com.ocl.qa.testcases.ServiceItemTest">
+        <methods>
+          <include name="setUp"/>
+          <include name="verifyuserCanAddNewServiceItem"/>
+          <include name="tearDown"/>
+        </methods>
+      </class> <!-- com.ocl.qa.testcases.ServiceItemTest -->
+      <class name="com.ocl.qa.testcases.ClientTest">
+        <methods>
+          <include name="verifyuserAbletoAddNewclient"/>
+          <include name="treeDown"/>
+          <include name="setUp"/>
+        </methods>
+      </class> <!-- com.ocl.qa.testcases.ClientTest -->
       <class name="com.ocl.qa.testcases.SuppliersTest">
         <methods>
-          <include name="verifyuserabletoapplyinactiveFilters"/>
           <include name="treeDown"/>
+          <include name="verifyuserAbletoAddNewSupplier"/>
           <include name="setUp"/>
         </methods>
       </class> <!-- com.ocl.qa.testcases.SuppliersTest -->

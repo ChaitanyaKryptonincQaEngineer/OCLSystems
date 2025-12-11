@@ -25,14 +25,14 @@ public class SuppliersTest extends OCLBase {
 		}
 	}
 
-	@Test(priority = 1, enabled = false)
+	@Test(priority = 1, enabled = true)
 	public void verifyYouareinsideSuppliersPage() {
 		String str = suppliersPage.gettingSupplierLabelText();
 		Assert.assertEquals(str, "Suppliers");
 		System.out.println(str);
 	}
 
-	@Test(priority = 2, enabled = false)
+	@Test(priority = 2, enabled = true)
 	public void verifyuserAbletoAddNewSupplier() {
 		suppliersPage.creatingNewSupplier();
 	}

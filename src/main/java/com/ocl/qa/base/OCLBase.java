@@ -15,8 +15,10 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.interactions.Actions;
-import org.testng.annotations.AfterSuite;
+import org.testng.asserts.SoftAssert;
 
+import com.ocl.qa.pages.ClientTypePage;
+import com.ocl.qa.pages.ClientWorkFlowTypePage;
 import com.ocl.qa.pages.ClientsPage;
 import com.ocl.qa.pages.ComCategoryPage;
 import com.ocl.qa.pages.CommodityPage;
@@ -24,12 +26,14 @@ import com.ocl.qa.pages.CurrencyManagementPage;
 import com.ocl.qa.pages.DashboardPage;
 import com.ocl.qa.pages.LoginPage;
 import com.ocl.qa.pages.PackagingPage;
+import com.ocl.qa.pages.RatecardPage;
 import com.ocl.qa.pages.ServiceItemPage;
 import com.ocl.qa.pages.ServicesPage;
 import com.ocl.qa.pages.SettingsPage;
 import com.ocl.qa.pages.SuppliersPage;
 import com.ocl.qa.pages.TaxSetupPage;
 import com.ocl.qa.pages.UserManagementPage;
+import com.ocl.qa.pages.WorkflowManagementPage;
 import com.ocl.qa.utils.ExcelUtil;
 import com.ocl.qa.utils.OCLUtil;
 
@@ -52,12 +56,17 @@ public class OCLBase {
 	public TaxSetupPage taxSetupPage;
 	public UserManagementPage userManagementPage;
 	public ServiceItemPage serviceItemPage;
-	public static Robot robot;
 	public ComCategoryPage comCategoryPage;
 	public CommodityPage commodityPage;
 	public PackagingPage packagingPage;
+	public RatecardPage rateCardPage;
 	public CurrencyManagementPage currencyManagementPage;
+	public WorkflowManagementPage workflowManagementPage;
+	public ClientTypePage clientTypePage;
+	public ClientWorkFlowTypePage clientWorkFlowTypePage;
+	public SoftAssert softAssert;
 	public Actions actions;
+	public static Robot robot;
 
 	public OCLBase() {
 		try {
