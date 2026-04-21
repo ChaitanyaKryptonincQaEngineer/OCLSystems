@@ -30,7 +30,10 @@ public class LoginPage extends OCLBase {
 	}
 
 	public void enteringLoginDetails(String email, String password) {
-
+		if (driver == null) {
+			System.out.println("Driver is not initialized. Please initialize the driver before using this method.");
+			return;
+		}
 		loginEmail.sendKeys(email);
 		loginPassword.sendKeys(password);
 

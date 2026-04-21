@@ -3,15 +3,13 @@
 <suite name="Failed suite [Default suite]" guice-stage="DEVELOPMENT">
   <test thread-count="5" name="Default test(failed)">
     <classes>
-      <class name="com.ocl.qa.testcases.ServicesTest">
+      <class name="com.ocl.qa.testcases.ClientTest">
         <methods>
+          <include name="verifyuserAbletoAddNewclient"/>
           <include name="treeDown"/>
-          <include name="verifyUserabletoCreateGroup"/>
-          <include name="verifyuserabletoaddnewService"/>
-          <include name="verifyUserabletoMapserviceItem"/>
           <include name="setUp"/>
         </methods>
-      </class> <!-- com.ocl.qa.testcases.ServicesTest -->
+      </class> <!-- com.ocl.qa.testcases.ClientTest -->
     </classes>
   </test> <!-- Default test(failed) -->
 </suite> <!-- Failed suite [Default suite] -->

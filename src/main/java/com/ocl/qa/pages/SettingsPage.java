@@ -20,6 +20,9 @@ public class SettingsPage extends OCLBase {
 	@FindBy(xpath = "//a[contains(text(), \"Currency Rate Management\")]")
 	WebElement currencyRateManagementLink;
 
+	@FindBy(xpath = "//a[contains(text(), \"Client\")]")
+	WebElement clientWorkFlowManagementLink;
+
 	public SettingsPage() {
 
 		PageFactory.initElements(driver, this);
@@ -43,6 +46,11 @@ public class SettingsPage extends OCLBase {
 	public CurrencyRateManagementPage clickCurrencyRateManagement() {
 		currencyRateManagementLink.click();
 		return new CurrencyRateManagementPage();
+	}
+
+	public WorkflowManagementPage clickingOnWorkflowManagement() {
+		clientWorkFlowManagementLink.click();
+		return new WorkflowManagementPage();
 	}
 
 }
